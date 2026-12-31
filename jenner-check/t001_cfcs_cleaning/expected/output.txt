@@ -1,0 +1,25 @@
+                                                   The Jenner System             09:57 Thursday, December 31, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                                N
+                                                 Variable    Miss     N
+                                                 ----------------------
+                                                 Q1             0    15
+                                                 Q2             0    15
+                                                 Q3             0    15
+                                                 Q4             0    15
+                                                 Q5             0    15
+                                                 Q6             0    15
+                                                 Q7             0    15
+                                                 Q8             0    15
+                                                 Q9             0    15
+                                                 Q10            0    15
+                                                 Q11            0    15
+                                                 Q12            0    15
+                                                 accuracy       0    15
+                                                 age            0    15
+                                                 country        0    15
+                                                 gender         0    15
+                                                 ----------------------
+

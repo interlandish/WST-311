@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_iml_partitioned_moments",
+  "source_file": "Assignment 1 Question 4",
+  "source_blob_sha": "c3138801de2756ef82a945fc80df0d2e4e8f571b",
+  "source_commit": "e2f2f55232c727cb1c657886c586f79ef77d3a9a",
+  "notes": "PROC IML partitioned mean/covariance blocks; script unmodified"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_iml_linear_combos",
+  "source_file": "Assignment 1 Question 2.sas",
+  "source_blob_sha": "84e9cb69af2a1911f89f48447772b5921a151ea4",
+  "source_commit": "e2f2f55232c727cb1c657886c586f79ef77d3a9a",
+  "notes": "PROC IML covariance of linear combinations; script unmodified"
+}

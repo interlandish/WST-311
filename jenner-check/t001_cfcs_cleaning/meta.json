@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cfcs_cleaning",
+  "source_file": "Assignment 1 Question 1.sas",
+  "source_blob_sha": "b2fb1a0d02854379969c199678137b0e22376375",
+  "source_commit": "e2f2f55232c727cb1c657886c586f79ef77d3a9a",
+  "notes": "CFCS cleaning data step + PROC MEANS; only the PROC IMPORT path was redirected to a 20-row mock tab file written by the autoexec"
+}

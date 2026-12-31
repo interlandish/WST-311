@@ -1,0 +1,64 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*proc iml;
+4          DM 'Clear log';
+5          cov = {50 36 18,
+6          		36 36 0,
+7          		 18 0 72};
+8          b = {2, 2, -1};
+9          c = {1, -1, 3};
+10         d = {1, 0, 1};
+11
+12         var_bx = 0;
+13         var_cx = 0;
+14         cov_bx_cx = 0;
+15
+16         do i = 1 to 3;
+17         	do j = 1 to 3;
+18         		var_bx = var_bx + b[i] * b[j] * cov[i, j];
+19         		var_cx = var_cx + c[i] * c[j] * cov[i, j];
+20         		cov_bx_cx = cov_bx_cx + b[i] * c[j] * cov[i, j];
+21         	end;
+22         end;
+23
+24         *cov_bx_cx1 = 2*cov[1, 1] + 5*cov[1, 3] - 2*cov[2, 2]
+25         +7*cov[2, 3] - 3*cov[3, 3];
+26         corr_bx_cx = cov_bx_cx/(sqrt(var_bx * var_cx));
+27
+28         print var_bx var_cx cov_bx_cx corr_bx_cx;
+29         run;
+30         quit;*/
+31
+32         proc iml;
+33         cov = {50 36 18,
+34         		36 36 0,
+35         		 18 0 72};
+36         b = {2, 2, -1};
+37         c = {1, -1, 3};
+38         d = {1, 0, 1};
+39         A = {2 2 -1
+40         	,1 -1 3};
+41         covax = A*cov*A`;
+42
+43         bb = {2 1 1, 2 -1 0, -1 3 1};
+44
+45         covbbx = bb`*cov*bb;
+46         sigma23 = covbbx[2, 3];
+47
+48         covdb = 0;
+49         do i = 1 to 3;
+50         	do j = 1 to 3;
+51         		covdb = covdb + d[i] * cov[i, j] * b[j];
+52         	end;
+53         end;
+54
+55         print covax covbbx covdb;
+56
+57         quit;
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
