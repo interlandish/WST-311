@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-31T09:57:46.855804Z",
+  "_captured_run_id": "r_d458f45f7d5847c9b4d10c0d720f1fe6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE IML used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

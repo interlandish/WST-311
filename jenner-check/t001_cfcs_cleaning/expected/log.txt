@@ -1,0 +1,74 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* write a small tab-delimited stand-in for CFCS.csv */
+4          filename mock "cfcs_mock.txt";
+5          data _null_;
+6            file mock dlm='09'x;
+7            put 'Q1' '09'x 'Q2' '09'x 'Q3' '09'x 'Q4' '09'x 'Q5' '09'x 'Q6' '09'x 'Q7' '09'x 'Q8' '09'x 'Q9' '09'x 'Q10' '09'x 'Q11' '09'x 'Q12' '09'x 'accuracy' '09'x 'age' '09'x 'country' '09'x 'gender';
+8            array q{12};
+9            do r = 1 to 20;
+10             do i = 1 to 12; q{i} = 1 + mod(r + i, 5); end;
+11             if r = 4 then q{3} = 0;
+12             accuracy = 50 + 3*r;
+13             age = 18 + 2*r;
+14             if r = 9 then age = 95;
+15             country = 1 + mod(r, 3);
+16             gender = 1 + mod(r, 2);
+17             put q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 accuracy age country gender;
+18           end;
+19         run;
+NOTE: Writing to fileref mock (/tmp/work/r_c69bf9a34b894f6db370cd45a9525a76/cfcs_mock.txt)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc import datafile = "cfcs_mock.txt"
+22         dbms = dlm
+23         out = wst
+24         replace;
+25         delimiter = "09"x;
+26         run;
+20 rows created in WORK.WST from cfcs_mock.txt.
+NOTE: WORK.WST data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         data v;
+29         set wst;
+30         array old_var {12} Q1-Q12;
+31         do i = 1 to 12;
+32         	if old_var{i} = 0 then delete;
+33         	if old_var{i} = . then delete;
+34         end;
+35
+36         if accuracy < 60 |accuracy = . then delete;
+37         if age > 87 | missing(age) then delete;
+38         if missing(country) then delete;
+39         if missing(gender) then delete;
+40         if ~(gender ^= 1 | gender ^= 2) then delete;
+41         drop i;
+42         run;
+
+NOTE: There were 20 observations read from the data set WORK.WST.
+NOTE: The data set WORK.V has 15 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         proc means data = v NMISS N; run;
+NOTE: There were 15 observations read from the data set WORK.V.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45

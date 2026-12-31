@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T09:57:46.849524Z",
+  "_captured_run_id": "r_c69bf9a34b894f6db370cd45a9525a76",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: WORK.WST data set was successfully created.",
+    "NOTE: There were 20 observations read from the data set WORK.WST.",
+    "NOTE: The data set WORK.V has 15 observations and 16 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

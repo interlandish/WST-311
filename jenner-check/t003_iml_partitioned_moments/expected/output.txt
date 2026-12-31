@@ -1,0 +1,6 @@
+                                                   The Jenner System             09:57 Thursday, December 31, 2026     1
+
+expected_x2 expected_ax2            cov_x2       cov_ax2           cov_x1x2            cov_ax2bx2
+         2           4            7        -2         15          2         2          0         6
+         1                       -2         4                     1         0
+
